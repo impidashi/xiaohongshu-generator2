@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生成小红书文案</title>
+</head>
+<body>
+    <h1>生成小红书文案</h1>
+    <form id="form">
+        <label for="episode">你最近看过且推荐的《毛雪汪》是哪一期？</label><br>
+        <input type="text" id="episode" name="episode" required><br><br>
+        <label for="reason">推荐的理由是什么？</label><br>
+        <input type="text" id="reason" name="reason" required><br><br>
+        <button type="submit">生成文案</button>
+    </form>
+
+    <h2>生成的文案：</h2>
+    <p id="generated-copy"></p>
+
+    <script>
+        // 创建情感词汇和话题标签
+        const emotions = ["感动", "搞笑", "治愈", "启发", "心动", "震撼"];
+        const adverbs = ["绝对", "简直", "真的是", "不容错过", "一定要"];
+        const tags = [
+            "#毛雪汪", "#节目推荐", "#生活启示", "#感人时刻", "#必看节目", "#小红书必看",
+            "#深度思考", "#感性故事", "#搞笑时光", "#欢乐时光"
+        ];
+
+        // 创建20个文案模板
+        const templates = [
+            (episode, reason) => `${adverbs[Math.floor(Math.random() * adverbs.length)]}看了《毛雪汪》${episode}期，真的是让我超级${emotions[Math.floor(Math.random() * emotions.length)]}！因为${reason}，内容非常打动人心，真的是满满的治愈。无论你是想感动一下，还是想笑一下，都很适合看这期！📺 #毛雪汪 #节目推荐 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期简直是我最近的心头好！特别推荐！因为${reason}，真的是让我${emotions[Math.floor(Math.random() * emotions.length)]}到不行！如果你也喜欢感性、治愈的节目，这期简直不容错过！🎬💖 #毛雪汪 #感人时刻 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期超好看！这期的内容真的让我${emotions[Math.floor(Math.random() * emotions.length)]}，尤其是因为${reason}，真的触动了我内心最柔软的地方！强烈推荐给大家，如果你也想从节目中收获能量，快去看看吧！🔥 #毛雪汪 #生活启示 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `i人狂喜!谁懂啊，最近刷到《毛雪汪》${episode}期，感觉人狠狠地共情了😭。因为${reason},简直就是把我的内心OS说出来了。这节目简直就是为我们这类人准备的,不用社交也能享受朋友间的自在，真的太治愈了！#毛雪汪 #i人日常 #治愈系综艺 #情绪价值拉满 #毛雪汪 #深度思考 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期不愧是必看！这期特别值得推荐，因为节目${reason}，超级有趣又有深度，带给我很多思考。强烈推荐给大家！🎥💡 #毛雪汪 #精彩时刻 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `最近看了《毛雪汪》${episode}期，真的太好看了！特别推荐，因为节目${reason}真的让我${emotions[Math.floor(Math.random() * emotions.length)]}！绝对不要错过！🌟 #毛雪汪 #搞笑时光 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `${episode}期的《毛雪汪》真的是一大惊喜！这期的故事${reason}，让我${emotions[Math.floor(Math.random() * emotions.length)]}得不行！真的太值得看了，赶紧去追！📺 #毛雪汪 #治愈时刻 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `最近压力好大，直到我刷到了《毛雪汪》${episode}期。因为节目${reason}，真的给我带来了巨大的治愈！感觉所有的烦恼都暂时被忘记了。如果你也需要一个情绪出口，强烈推荐这期！💕 #毛雪汪 #生活解压 #情绪价值 #暖心综艺#${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期绝对是最近的亮点！节目${reason}，真的是让人${emotions[Math.floor(Math.random() * emotions.length)]}！如果你喜欢这样的内容，真的不能错过！🌈 #毛雪汪 #生活启示 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期让我笑得停不下来！节目${reason}，真的太搞笑了，简直笑岔气！如果你也想看一些轻松幽默的节目，强烈推荐！😂 #毛雪汪 #搞笑时光 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `看完《毛雪汪》${episode}期，只想说：嘉宾请得太妙了！这期${reason}，让我看到了真实又可爱的一面。这节目最厉害的地方，就是能让每个来的人都自在，没有刻意的尬聊，只有朋友间的真诚。#毛雪汪 #嘉宾太爱了 #综艺推荐 #朋友 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `有时候一个人在家真的会觉得有点孤单，直到我点开了《毛雪汪》${episode}期。这期${reason}，他们叽叽喳喳的聊天声，就像有朋友在我身边一样。这节目简直就是我最好的电子榨菜，满满的治愈感！#毛雪汪 #电子榨菜 #陪伴 #治愈 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期的温度，情怀，真诚，与爱，都藏在细节里。这期${reason}，让我看到他们如何用善意和温暖对待每一位嘉宾。这个客厅的魔力，就在于它能抚慰每一个人的心。#毛雪汪 #温度 #真诚 #治愈 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `周末不知道看什么？别纠结了！《毛雪汪》${episode}期给我冲！🥳 这期节目绝对是我的下饭神综，特别是因为${reason}，真的笑得我饭都喷出来了哈哈哈！想找点乐子，看它准没错！#毛雪汪 #下饭综艺 #搞笑综艺 #周末追剧 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期不愧是必看！这期特别值得推荐，因为${reason}真的很特别，超级有趣又有深度，带给我很多思考。强烈推荐给大家！🎥💡 #毛雪汪 #精彩时刻 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `这才是真正的《毛雪汪》！👍🏻 这期${episode}期，特别是因为${reason}，完全没有节目效果的痕迹，就是朋友在家唠嗑，真实自然的舒服和笑点真的比剧本化好看一万倍。感觉我也成了他们客厅里的一员，一起感受那份真诚和松弛。#毛雪汪 #真实才是必杀技 #松弛感 #友情 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `有没有人还没看《毛雪汪》${episode}期？！我真的会伤心💔！这期节目${reason}，看完真的忍不住想和全世界安利！如果你最近感到疲惫，快去看看这期，绝对能给你带来能量！⚡️ #毛雪汪 #综艺推荐 #治愈系综艺 #小红书热点 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `最近躺在床上无聊，随手点开了《毛雪汪》${episode}期，结果直接笑到打鸣！🤣 尤其是因为${reason}，真的太接地气了，仿佛就是我身边的朋友在聊天。想轻松一下的姐妹们，快去看！#毛雪汪 #追综日常 #轻松一刻 #好物分享 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期简直就是我下班后的陪伴！因为${reason}，毛雪两个人的互动让我有种被陪伴的感觉，每次看节目都像是朋友在我身边，谈谈心，放松一下。#毛雪汪 #陪伴感 #温暖陪伴 #${tags[Math.floor(Math.random()* tags.length)]}`,
+            (episode, reason) => `看《毛雪汪》${episode}期${reason}，感觉毛雪两个人说的每一句话都击中了我的心！这种真实的共鸣让我感到温暖，就像是在和朋友交流一样，彼此理解，真诚又舒服。#毛雪汪 #真实感 #情感共鸣 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期简直是轻松愉快的代名词！${reason}，毛雪两个人的对话有趣又不失深度，看得让我放松到不行，真的是一种放松身心的享受！#毛雪汪 #轻松愉快 #放松时刻 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `看《毛雪汪》第${episode}期就像和朋友在一起！${reason}时，毛雪两个人毫不拘束的对话，让我不禁想到自己的朋友们，仿佛我们也在共同分享生活的点滴。#毛雪汪 #朋友感情 #生活分享 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期让我注意到很多细节，尤其${reason}，毛雪两个人那种轻松又细腻的交流方式，真的很让人感动。每一句话都打动了我的心。#毛雪汪 #细节打动 #感动瞬间 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `每期《毛雪汪》都让我感受到浓浓的家庭氛围，${reason}，毛雪两个人的对话让我仿佛看到了一家人在客厅里随意谈话的场景，温暖又真诚。#毛雪汪 #家庭气氛 #温馨对话 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期让我重新定义了“综艺”！这个节目不仅仅是访谈，更是朋友之间的自然交流。${reason}，毛雪两个人的真诚让这期节目特别温暖，就像在家和朋友闲聊一样。#毛雪汪 #朋友式互动 #温暖综艺 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期让我有种被温暖包围的感觉！因为${reason}，毛雪两个人那种随意又自然的谈话氛围，真的是让人感觉像回到了家一样，温馨、亲切。#毛雪汪 #温暖时刻 #家庭氛围 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `《毛雪汪》${episode}期真的是打工人的精神食粮！${reason}，毛雪两个人的分享完全戳中了我在职场的感受，仿佛他们在代替我说话。工作中的压力、生活的无奈，都能在这个节目中找到慰藉。#打工人日常 #毛雪汪 #职场共鸣 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `每次吃饭都喜欢打开《毛雪汪》，这期${episode}期简直是我的“下饭神剧”！${reason}，毛雪两个人轻松又有趣的对话让我感觉就像和朋友一起吃饭，吃饭+唠嗑=完美！#下饭综艺 #毛雪汪 #饭桌谈话 #${tags[Math.floor(Math.random() * tags.length)]}`,
+            (episode, reason) => `看《毛雪汪》${episode}期，${reason}，毛雪两个人的真诚让我一下子有了强烈的共鸣！他们的话让我想起了自己曾经的感受，这种情感的共振让我觉得特别温暖。#毛雪汪 #情感共鸣 #温暖时刻 #${tags[Math.floor(Math.random() * tags.length)]}`,
+    
+
+            // 更多模板... (可以继续增加直到20个)
+        ];
+
+        // 随机选择一个文案模板
+        function getRandomTemplate() {
+            return templates[Math.floor(Math.random() * templates.length)];
+        }
+
+        // 当表单提交时执行
+        document.getElementById('form').addEventListener('submit', function(event) {
+            event.preventDefault(); // 防止表单刷新页面
+
+            // 获取用户输入
+            var episode = document.getElementById('episode').value;
+            var reason = document.getElementById('reason').value;
+
+            // 获取随机模板并生成文案
+            const randomTemplate = getRandomTemplate();
+            const generatedCopy = randomTemplate(episode, reason);
+
+            // 显示生成的文案
+            document.getElementById('generated-copy').innerText = generatedCopy;
+        });
+    </script>
+</body>
+</html>
